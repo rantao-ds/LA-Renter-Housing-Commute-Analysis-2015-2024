@@ -391,7 +391,7 @@ The classification threshold was set at 10%, closely matching the actual prevale
 The ROC curve shows an AUC of 0.80, indicating that the model has a good ability to distinguish between family renters who fall into the dual-burden threshold and those who do not. The weighted ROC curve, accounting for population weights (PERWT), shows a very similar AUC of 0.79, suggesting that the model's performance remains consistent when generalized to the broader Los Angeles family renter population. Overall, the Group Two model performs slightly better than Group One (AUC: 0.80 vs. 0.78), likely reflecting the added predictive value of household-level variables.
 
 
-## Conclusion
+## Summary
 
 Overall, this project shows that the classic trade-off between housing affordability and commute time operates differently in Los Angeles County. Rather than renters consistently exchanging lower rent for longer commutes, many stable working renters appear to accept traffic and maintain commute times within a relatively consistent range. Instead, income and household structure are the primary factors shaping where renters can afford to live and how much of their income is allocated toward housing. This pattern is closely tied to Los Angeles County’s car-dependent urban form, where job centers are spread across the region and private vehicles remain the dominant commuting option. This trade-off may look very different in cities such as Boston or New York, where stronger public transit networks and more walkable urban environments provide more diverse commuting choices and may create a stronger relationship between housing location, commute time, and rent burden.
 
