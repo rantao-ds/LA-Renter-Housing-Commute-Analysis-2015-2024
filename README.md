@@ -1,10 +1,12 @@
 # Rethinking the Housing–Commute Trade-Off: LA Renter Analysis (2015–2024)
 An analysis of how stable working renters in Los Angeles County experience the housing–commute trade-off through affordability, commuting patterns, household structure, and work-from-home trends using the 2019 and 2024 ACS 5-year estimates with R.
 
-### Why This Project
-As a renter living in Los Angeles, the trade-off between housing affordability and commute time is a real and often difficult decision, given high housing costs and heavy rush-hour traffic. During my time as an international student in LA, I experienced this trade-off directly: living closer to school meant shorter commute times but higher rent, even when sharing housing, while living farther away provided more affordable options but could require commutes of up to two hours. Early in my time in LA, I prioritized a shorter commute and accepted shared housing. Later, as my schedule became more flexible and I only needed to attend school two to three times per week, my priorities shifted toward privacy and affordability over proximity.
 
-For workers with less flexible schedules, this trade-off can be even more challenging, particularly for working full-time or commuting multiple days per week. Therefore, this project examines how Los Angeles renters across different household types navigate the relationship between housing affordability and commute time using the 2019 and 2024 5-year ACS estimates. As a secondary analysis, this project also explores whether the rise of remote work following COVID-19 has changed this relationship.
+### Why This Project
+As a renter living in Los Angeles, the trade-off between housing affordability and commute time is a real and often difficult decision, given high housing costs and heavy rush-hour traffic. During my time as an international student in LA, I experienced this trade-off directly: living closer to school meant shorter commute times but higher rent, despite sharing housing with a roommate, while living farther away provided more affordable options but could require commutes of up to two hours. Early in my time in LA, I prioritized a shorter commute and accepted shared housing. Later, as my schedule became more flexible and I only needed to attend school two to three times per week, my priorities shifted toward privacy and affordability over proximity.
+
+For workers with less flexible schedules, this trade-off can be even more challenging, particularly for those working full-time or commuting multiple days per week. Therefore, this project examines how Los Angeles renters across different household types manage the trade-off between housing affordability and commute time using the 2015–2019 and 2020–2024 ACS 5-year estimates. As a secondary analysis, this project also explores whether the rise of remote work following COVID-19 has changed this relationship.
+
 
 
 ## Data
@@ -14,14 +16,14 @@ The data were retrieved from IPUMS USA using the ACS 5-Year datasets for **2015�
 **Data Source Citation:**
 > Steven Ruggles, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams. IPUMS USA: Version 16.0 [dataset]. Minneapolis, MN: IPUMS, 2025. https://doi.org/10.18128/D010.V16.0
 
-Raw ACS/IPUMS data files are not included in this repository and can be obtained by registering through IPUMS USA and downloading the corresponding ACS 5-year samples. For detailed information on variable selection and definitions, please refer to the [Variable Selection Details](variable-selection-details.md) page.
+Raw ACS/IPUMS data files are not included in this repository and can be obtained by registering through IPUMS USA and downloading the corresponding ACS 5-year samples. For details on variable selection and definitions, please refer to the [Variable Selection Details](variable-selection-details.md) page.
 
 
 ### Renter Household & Unit Structure Criteria
 
 * The household tenure must be renter-occupied with cash rent.
 * The housing structure must be a residential unit: a 1-family house (detached or attached) or a multi-family building with 2 or more units.
-* For multi-person households, only households with 2–5 persons were retained, representing the majority of selected ACS samples (82.4% in ACS 2019 and 83.3% in ACS 2024).
+* For multi-person households, only households with 2–5 persons were retained, representing the majority of the selected ACS samples (82.4% in ACS 2019 and 83.3% in ACS 2024).
 
 ### Stable Worker Definition
 
@@ -30,7 +32,7 @@ A stable worker is defined as a person who meets all of the following criteria:
 1. Aged 24–64,
 2. Currently employed and at work,
 3. Usually working 20–80 hours per week, and
-4. Earning annual income greater than or equal to the California minimum wage threshold for the corresponding ACS survey year, calculated using the published hourly minimum wage and the minimum weekly hour benchmark for each working-hour category.
+4. Earning annual income greater than or equal to the California minimum wage threshold for the corresponding ACS survey year, calculated using the published hourly minimum-wage and the minimum weekly hour benchmark for each working-hour category.
    > **Note:** The minimum income threshold was calculated separately for each ACS survey year using California's published hourly minimum wage rate ([U.S. DOL Minimum Wage History](https://www.dol.gov/agencies/whd/state/minimum-wage/history)). The annual threshold varies by working-hour category, using 20 hours/week as the benchmark for part-time workers and 35 hours/week as the benchmark for both full-time and overtime workers.
 
 
@@ -46,14 +48,14 @@ A multi-person household in which the head is a stable worker and all other hous
 A multi-person household in which the head is a stable worker and all other household members share a family-based relationship. Following data wrangling, 85,848 observations remain for analysis. 
 
 **Mixed Renter Household** 
-A multi-person household in which the head is a stable worker, living with both family members who share a family-based relationship with the head (not required to be workers) and at least one non-family roommate who is also a stable worker. Following data wrangling, 3,454 observations remain for analysis.
+A multi-person household in which the head is a stable worker and lives with both family members who share a family-based relationship with the head (who are not required to be workers) and at least one non-family roommate who is also a stable worker. Following data wrangling, 3,454 observations remain for analysis.
 
 
 ### Analytical Framework & Groupings
 
 To facilitate exploratory data analysis (EDA) and modeling, the four original household types were combined into three distinct analytical groups.
 
-  > **Note:** Mixed renter households contribute observations to the analytical groups depending on the individual's household role: family members are included in Group Two, while stable working roommates are included in Group One.
+  > **Note:** Mixed renter households contribute observations to different analytical groups based on each individual's household role: family members are included in Group Two, while stable working roommates are included in Group One.
 
 
 **Group One**
@@ -63,8 +65,7 @@ Group One represents an individual-level analytical framework focusing on nonfam
 
 **Group Two**
 
-Group Two represents a household-level analytical framework focusing on family living arrangements. This group combines individuals from family renter households and families living in mixed renter households. Following the data wrangling and merging process, Group Two retains a sample of 87,901 observations for descriptive and predictive analysis.
-
+Group Two represents a household-level analytical framework focusing on family living arrangements. This group combines family renter households and the family component of mixed renter households to examine how household composition, particularly the number of working earners and the presence of children, shapes household rent burden and commute time. Following data wrangling and merging, Group Two retains 87,901 observations for descriptive and predictive analysis.
 
 
 **Group Three**
